@@ -1,0 +1,37 @@
+services:
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    container_name: namenode
+    hostname: namenode
+    restart: unless-stopped
+    ports:
+      - "9000:9000"   # HDFS RPC (used by PySpark)
+      - "9870:9870"   # NameNode Web UI
+    volumes:
+      - hadoop_namenode:/hadoop/dfs/name
+      - ./csv_export:/csv_export
+    environment:
+      - CLUSTER_NAME=airport-traffic
+    env_file:
+      - ./hadoop.env
+
+  datanode:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode
+    hostname: datanode
+    restart: unless-stopped
+    depends_on:
+      - namenode
+    ports:
+      - "9864:9864"   # DataNode HTTP
+      - "9866:9866"   # DataNode data transfer (PySpark needs this)
+    volumes:
+      - hadoop_datanode:/hadoop/dfs/data
+    environment:
+      - SERVICE_PRECONDITION=namenode:9870
+    env_file:
+      - ./hadoop.env
+
+volumes:
+  hadoop_namenode:
+  hadoop_datanode:

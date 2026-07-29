@@ -1,0 +1,26 @@
+# Secrets
+credentials.json
+
+# Generated data
+flights.db
+csv_export/
+model_results.json
+*.png
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Spark / Hadoop
+spark-warehouse/
+metastore_db/
+derby.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
